@@ -1,0 +1,90 @@
+Make the following updates to the STRONG Pilates Westlake Village landing page to align with the official 2026 Brand Guidelines.
+
+═══════════════════════════════════════
+1. FONTS — Switch to brand-approved fonts
+═══════════════════════════════════════
+
+The brand uses Kessel 105 (primary) and Montserrat (secondary). Kessel 105 is not free, so use the closest free Google Fonts substitutes:
+
+- HEADINGS / DISPLAY / BUTTONS / LABELS: replace "Barlow Condensed" everywhere with "Montserrat" weights 700, 800, 900 (Montserrat ExtraBold is the closest match to Kessel 105 Heavy — heavy, rounded, geometric, NOT condensed)
+- BODY / PARAGRAPHS / INPUTS: keep "Montserrat" 400, 500, 600 (matches the secondary brand font directly)
+
+Update the Google Fonts link in <head> to:
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+Remove Barlow Condensed and Inter entirely — replace ALL CSS variables and font-family references with Montserrat.
+
+The hero display text ("PILATES." / "STRENGTH." / "CARDIO.") should now be Montserrat 900, uppercase, with slightly less aggressive letter-spacing since Montserrat is wider than Barlow Condensed — try letter-spacing: -2px and adjust font-size if needed to fit the panel.
+
+═══════════════════════════════════════
+2. SUBHEADLINE COPY — Remove "Row. Ride. Reform."
+═══════════════════════════════════════
+
+In the hero, change the subheadline FROM:
+"More than Pilates. 45 minutes of Row. Ride. Reform."
+
+TO:
+"45 mins of Hybrid Pilates. Designed to be the only membership you need."
+
+Also remove "ROW. RIDE. REFORM." from the top-right of the hero (the small tagline we added earlier). Replace it with:
+"PILATES. STRENGTH. CARDIO."
+Same styling (Montserrat 700, 13px, white, 2.5px letter-spacing, uppercase, right-aligned).
+
+═══════════════════════════════════════
+3. LOGO — Use the actual primary STRONG logo
+═══════════════════════════════════════
+
+Replace the current "STRONG PILATES" text wordmark in the hero top-left with the official primary logo from the brand guidelines. Since we don't have the SVG file in the project, render it as:
+
+- Use the text "STRONG" in Montserrat 900, white, ~36px, uppercase, letter-spacing: 1px
+- Below it (much smaller, ~9px, white, 3px letter-spacing): "PILATES" centered under the O of STRONG
+
+If that's too complex to recreate accurately, just use clean white text: "STRONG" in Montserrat 900, ~32px, uppercase, with "PILATES" underneath in Montserrat 600, ~10px, 4px letter-spacing, uppercase — stacked vertically, left-aligned. Keep it minimal — do NOT recreate the "O with PILATES inside" circle since we proved that looks bad as CSS.
+
+═══════════════════════════════════════
+4. STUDIO INFO SECTION — Add contact details
+═══════════════════════════════════════
+
+In the hero's bottom meta strip, currently we have STUDIO (address) and FORMAT (Low impact / High intensity). Restructure this into a cleaner studio info block with:
+
+- STUDIO label above the address: "30877 E Thousand Oaks Blvd / Westlake Village, CA 91362"
+  - Make the address a clickable link that opens Google Maps:
+  <a href="https://www.google.com/maps/search/?api=1&query=30877+E+Thousand+Oaks+Blvd+Westlake+Village+CA+91362" target="_blank" rel="noopener">
+  - Style: white text, no underline, hover state shows sky blue (#97CAEA)
+
+- CONTACT label above phone + email (stacked):
+  - Phone: as a clickable tel: link — style same as address
+  - Email: as a clickable mailto: link — style same as address
+  - Use placeholder values for now: "(805) 555-0100" and "westlake@strongpilates.com" — leave a comment in the HTML noting these need to be replaced with the real studio contact details
+
+Remove the "FORMAT: Low impact / High intensity" block entirely.
+
+═══════════════════════════════════════
+5. COLOR PALETTE — Update Sky Blue
+═══════════════════════════════════════
+
+The brand guidelines specify Sky Blue as #97CAEA (not #98C8EB). Update the CSS variable:
+--sky: #97CAEA
+
+Find any other instances of #98C8EB or #8DC1E8 in the CSS and replace with #97CAEA.
+
+═══════════════════════════════════════
+6. FORM HEADER — Update copy on the right panel
+═══════════════════════════════════════
+
+Per Ashley's feedback, the language should feel less corporate. Update:
+
+- Form eyebrow: "FOUNDING MEMBER PRE-LAUNCH" → keep as-is
+- Form title: "LOCK IN FOUNDING RATES BEFORE WE OPEN" → keep as-is
+- Form sub: change FROM "Founding rates are only available before doors open at Westlake Village. Drop your details and our team will reach out to secure your spot."
+  TO: "Doors aren't open yet. Founding rates are. Drop your details and we'll be in touch."
+
+═══════════════════════════════════════
+KEEP UNCHANGED
+═══════════════════════════════════════
+
+- The GHL embedded form iframe (do not touch)
+- Page structure / two-panel layout
+- Responsive breakpoints
+- Black background + textured gradient overlays on hero
+- Coming Soon · Westlake Village eyebrow pill

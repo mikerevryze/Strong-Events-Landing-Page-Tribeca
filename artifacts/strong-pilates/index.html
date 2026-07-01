@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>STRONG Pilates Westlake Village — Founding Membership</title>
+  <meta name="description" content="Secure your founding membership at STRONG Pilates Westlake Village. Pilates. Strength. Cardio. Limited founding spots available." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="STRONG Pilates Westlake Village — Founding Membership" />
+  <meta property="og:description" content="Secure your founding membership at STRONG Pilates Westlake Village. Limited spots available." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="STRONG Pilates Westlake Village — Founding Membership" />
+  <meta name="twitter:description" content="Secure your founding membership at STRONG Pilates Westlake Village." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES — STRONG Pilates brand palette
+    ============================================================ */
+    :root {
+      --black:     #000000;
+      --white:     #FFFFFF;
+      --sky:       #97CAEA;
+      --sky-hover: #97CAEA;
+      --off-white: #F9F9F9;
+      --gray-text: #333333;
+      --gray-soft: #888888;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--black);
+      color: var(--gray-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       PAGE CONTAINER — one screen, no scroll
+    ============================================================ */
+    .page {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* ============================================================
+       LEFT PANEL — HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      background-color: #000000;
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 40%, rgba(151,202,234,0.06) 100%),
+        radial-gradient(circle at 20% 80%, rgba(151,202,234,0.12) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero top row */
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Brand logo */
+    .brand-logo {
+      height: 56px;
+      width: auto;
+      display: block;
+    }
+
+    @media (max-width: 1024px) {
+      .brand-logo { height: 44px; }
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo { height: 36px; }
+    }
+
+    /* Hero top tagline */
+    .hero-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      line-height: 1;
+    }
+
+    /* Hero bottom content */
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Hero lower wrapper (pill + content stacked) */
+    .hero-lower {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Eyebrow pill */
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border: 2px solid var(--sky);
+      border-radius: 100px;
+      color: var(--sky);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      width: fit-content;
+      white-space: nowrap;
+    }
+
+    /* Display headline */
+    .hero-headline {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(44px, 5.5vw, 84px);
+      line-height: 0.88;
+      letter-spacing: -2px;
+      color: var(--white);
+    }
+
+    .hero-headline .sky {
+      color: var(--sky);
+    }
+
+    /* Subheadline */
+    .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      color: var(--white);
+    }
+
+    /* Meta strip */
+    .hero-meta {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 28px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {}
+
+    .meta-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+    }
+
+    .meta-link {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .meta-link:hover {
+      color: var(--sky);
+    }
+
+    /* ============================================================
+       RIGHT PANEL — FORM
+    ============================================================ */
+    .form-panel {
+      background: var(--white);
+      padding: 56px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .form-inner {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    /* Form header */
+    .form-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gray-soft);
+      margin-bottom: 12px;
+    }
+
+    .form-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(40px, 4.2vw, 56px);
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .form-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--gray-text);
+      max-width: 440px;
+      margin-bottom: 32px;
+    }
+
+    /* Form fields */
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .field-input {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--black);
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 4px;
+      padding: 14px 16px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .field-input::placeholder {
+      color: #aaa;
+    }
+
+    .field-input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(151, 202, 234, 0.4);
+    }
+
+    /* Primary CTA button */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 20px 32px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary .btn-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-style: normal;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--sky);
+      color: var(--black);
+    }
+
+    .btn-primary:hover:not(:disabled) .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Secondary reset button */
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: transparent;
+      color: var(--black);
+      border: 3px solid var(--black);
+      border-radius: 100px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* Microcopy */
+    .form-microcopy {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--gray-soft);
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    /* ============================================================
+       SUCCESS STATE
+    ============================================================ */
+    .success-state {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .success-state.visible {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--sky);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .success-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .success-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(48px, 5vw, 72px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .success-body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--gray-text);
+      max-width: 400px;
+    }
+
+    /* ============================================================
+       FORM VIEW TOGGLE
+    ============================================================ */
+    .form-view {
+      display: block;
+    }
+
+    .form-view.hidden {
+      display: none;
+    }
+
+    /* ============================================================
+       RESPONSIVE — @media (max-width: 1024px) — mobile reorder
+    ============================================================ */
+    @media (max-width: 1024px) {
+      /* Switch page to flex so order: works across all direct children */
+      .page {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+
+      /* Hero becomes transparent — its children join .page's flex flow */
+      .hero {
+        display: contents;
+      }
+
+      /* Suppress the hero gradient pseudo-element (no box to attach to) */
+      .hero::before {
+        display: none;
+      }
+
+      /* hero-lower also transparent — pill-wrap and hero-content join flow */
+      .hero-lower {
+        display: contents;
+      }
+
+      /* ── ORDER 1: Logo ── */
+      .hero-top {
+        order: 1;
+        background: #000;
+        padding: 28px 32px 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── ORDER 2: Coming Soon pill ── */
+      .hero-pill-wrap {
+        order: 2;
+        background: #000;
+        padding: 0 32px 20px;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── ORDER 3: Form panel ── */
+      .form-panel {
+        order: 3;
+        padding: 40px 32px;
+        align-items: flex-start;
+      }
+
+      /* ── ORDER 4: Headline + sub + meta ── */
+      .hero-content {
+        order: 4;
+        background: #000;
+        padding: 36px 32px 44px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-headline {
+        font-size: clamp(44px, 10vw, 80px);
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE — @media (max-width: 640px) — small mobile
+    ============================================================ */
+    @media (max-width: 640px) {
+      .hero-top {
+        padding: 22px 24px 12px;
+      }
+
+      .hero-pill-wrap {
+        padding: 0 24px 16px;
+      }
+
+      .hero-content {
+        padding: 28px 24px 36px;
+      }
+
+      /* Shrink pill so it never wraps */
+      .eyebrow-pill {
+        font-size: 11px;
+        padding: 6px 12px;
+        letter-spacing: 2px;
+      }
+
+      .hero-headline {
+        font-size: clamp(40px, 12vw, 68px);
+      }
+
+      .hero-sub {
+        font-size: 15px;
+      }
+
+      .hero-meta {
+        gap: 24px;
+        padding-top: 20px;
+      }
+
+      .meta-value {
+        font-size: 12px;
+      }
+
+      .form-panel {
+        padding: 32px 24px;
+      }
+
+      .form-title {
+        font-size: clamp(36px, 9vw, 52px);
+      }
+
+      .form-sub {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+
+      .btn-primary {
+        font-size: 16px;
+        padding: 18px 28px;
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE — iPad landscape tuning
+    ============================================================ */
+    @media (min-width: 1025px) and (orientation: landscape) {
+      .hero {
+        padding: 44px 48px;
+      }
+
+      .form-panel {
+        padding: 48px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="page" aria-label="STRONG Pilates Westlake Village founding membership">
+
+  <!-- ============================================================
+       LEFT PANEL — HERO
+  ============================================================ -->
+  <section class="hero" aria-label="Hero">
+
+    <!-- Hero top row -->
+    <div class="hero-top">
+      <img src="/strong-logo.png" alt="STRONG Pilates" class="brand-logo" />
+    </div>
+
+    <!-- Hero lower: pill + content (wrapper used for mobile reorder) -->
+    <div class="hero-lower">
+      <div class="hero-pill-wrap">
+        <div class="eyebrow-pill" aria-label="Location">Coming Soon · Westlake Village</div>
+      </div>
+
+      <div class="hero-content">
+      <h1 class="hero-headline" aria-label="Pilates. Strength. Cardio.">
+        Pilates.<br>
+        Strength.<br>
+        <span class="sky">Cardio.</span>
+      </h1>
+
+      <p class="hero-sub">45 mins of Hybrid Pilates. Designed to be the only membership you need.</p>
+
+      <div class="hero-meta" aria-label="Studio details">
+        <div class="meta-item">
+          <div class="meta-label">Studio</div>
+          <div class="meta-value">
+            <a class="meta-link"
+               href="https://www.google.com/maps/search/?api=1&query=30877+E+Thousand+Oaks+Blvd+Westlake+Village+CA+91362"
+               target="_blank" rel="noopener">
+              30877 E Thousand Oaks Blvd<br>Westlake Village, CA 91362
+            </a>
+          </div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Contact</div>
+          <div class="meta-value">
+            <!-- TODO: Replace with real studio phone number -->
+            <a class="meta-link" href="tel:+18055550100">(805) 555-0100</a><br>
+            <!-- TODO: Replace with real studio email address -->
+            <a class="meta-link" href="mailto:westlakevillage@strongpilates.co">westlakevillage@strongpilates.co</a>
+          </div>
+        </div>
+      </div>
+      </div><!-- /.hero-content -->
+    </div><!-- /.hero-lower -->
+
+  </section>
+
+  <!-- ============================================================
+       RIGHT PANEL — FORM
+  ============================================================ -->
+  <section class="form-panel" aria-label="Founding membership sign-up">
+    <div class="form-inner">
+
+      <div class="form-header">
+        <p class="form-eyebrow">Founding Member Pre-Launch</p>
+        <h2 class="form-title">Lock In Founding Rates<br>Before We Open</h2>
+        <p class="form-sub">Doors aren't open yet. Founding rates are. Drop your details and we'll be in touch.</p>
+      </div>
+
+      <iframe
+          src="https://api.leadconnectorhq.com/widget/form/cHobpJa7klc5AR0p11YA"
+          style="width:100%;min-height:520px;border:none;"
+          id="inline-cHobpJa7klc5AR0p11YA"
+          data-layout="{'id':'INLINE'}"
+          data-trigger-type="alwaysShow"
+          data-trigger-value=""
+          data-activation-type="alwaysActivated"
+          data-activation-value=""
+          data-deactivation-type="neverDeactivate"
+          data-deactivation-value=""
+          data-form-name="Westlake Village Event Form 1"
+          data-height="undefined"
+          data-layout-iframe-id="inline-cHobpJa7klc5AR0p11YA"
+          data-form-id="cHobpJa7klc5AR0p11YA"
+          title="Westlake Village Event Form 1">
+      </iframe>
+      <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+
+    </div>
+  </section>
+
+</section>
+
+
+</body>
+</html>

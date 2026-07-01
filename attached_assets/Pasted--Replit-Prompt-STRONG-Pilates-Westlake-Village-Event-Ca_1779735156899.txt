@@ -1,0 +1,263 @@
+# Replit Prompt: STRONG Pilates Westlake Village — Event Capture Landing Page
+
+## Project Overview
+Build a single-screen, fully responsive lead capture landing page for STRONG Pilates Westlake Village. The team will use this on tablets and phones at live events to capture leads who want to secure a founding membership. Form data needs to flow to both GoHighLevel (via webhook) and a Google Sheet (via Apps Script Web App) in parallel. I'll wire the actual endpoint URLs myself — just build clean integration points.
+
+## Tech Stack
+- Plain HTML + CSS + Vanilla JS (no framework, no build step — must run on a static Replit)
+- Single index.html file with inline <style> and <script>
+- Google Fonts via CDN
+- Mobile-first responsive design
+
+---
+
+## Brand Identity (STRICT — follow exactly)
+
+### Brand Concept
+- STRONG Pilates: hybrid Pilates + strength + cardio studio
+- Tagline: "Pilates Inspired. Cardio Infused." / "More Than Pilates."
+- Voice: Short. Punchy. Commanding. All-caps for impact. Sentence fragments are intentional.
+- Members are called "STRONG Humans"
+
+### Typography (Google Fonts as substitutes for their custom brand fonts)
+- Display / Headings / Buttons / Nav: Barlow Condensed — weights 500, 700, 900. UPPERCASE for hero and CTAs.
+- Body / Paragraphs / Inputs: Inter — weights 400, 500, 600, 700
+- Load both from Google Fonts in <head> with preconnect for performance
+
+### Color Palette (use CSS variables)
+    --black:      #000000   (primary text, buttons, dark backgrounds)
+    --white:      #FFFFFF   (light backgrounds, reversed text)
+    --sky:        #98C8EB   (ONLY brand accent — use sparingly for emphasis)
+    --sky-hover:  #8DC1E8
+    --off-white:  #F9F9F9
+    --gray-text:  #333333   (body copy)
+    --gray-soft:  #888888   (subtle text, helper labels)
+
+No gradients. No neons. No additional colors. The brand wins through restraint — black, white, and one strategic blue.
+
+### Button Styles
+- Primary CTA (form submit): Pill shape (border-radius: 100px), black background, white text, Barlow Condensed 700, UPPERCASE, 2px letter-spacing, arrow → appended after text, generous padding (~20px 32px). On hover: background flips to sky blue #98C8EB with black text, and the arrow translates right 4px.
+- Secondary reset button: Transparent background, 3px solid black border, black text, pill shape. On hover: inverts to black background, white text.
+
+### Input Field Style
+- 2px solid black border
+- 4px border-radius (slight rounding, not pill)
+- 16px font-size minimum (prevents iOS zoom on focus)
+- White background, black text
+- On focus: border becomes sky blue + 3px rgba(152,200,235,0.4) glow ring
+- Placeholder text in light gray (#aaa)
+- Labels above inputs in Barlow Condensed 700, 12px, uppercase, 2px letter-spacing
+
+---
+
+## Page Structure — ONE SCREEN, NO SCROLL
+
+Two-panel layout on desktop/tablet landscape (grid-template-columns: 1.1fr 1fr), stacked on mobile/portrait.
+
+### LEFT PANEL — Hero
+- Full-bleed dark moody fitness photo as background. Use this Unsplash URL:
+  https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1600&q=80
+- Gradient overlay for legibility: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.85) 100%)
+- Padding: 48px 56px on desktop
+- Layout: flex column, justify-content: space-between
+
+Top — Brand mark:
+- Circle (36px, 2px white border, transparent center) containing letter "S" in Barlow Condensed 900
+- Followed by text "STRONG Pilates" in Barlow Condensed 900, uppercase, 22px, 2px letter-spacing
+- All white
+
+Bottom — Hero content:
+1. Eyebrow pill: "Now Open · Westlake Village" — sky blue text, 2px sky blue border, pill shape, 14px Barlow Condensed 700, 3px letter-spacing, uppercase, padding 8px 16px
+2. H1 display headline (stacked, 3 lines):
+   - "Pilates."
+   - "Strength."
+   - "Cardio." ← this line gets color: var(--sky)
+   - Style: Barlow Condensed 900, uppercase, font-size: clamp(56px, 7vw, 104px), line-height: 0.88, letter-spacing: -1px
+3. Subheadline: "More than Pilates. 45 minutes of Row. Ride. Reform." — Barlow Condensed 500, uppercase, 20px, 1.5px letter-spacing
+4. Meta strip (separated by 1px top border rgba(255,255,255,0.2), 28px padding-top, flex with 32px/40px gap):
+   - STUDIO label (sky blue, Barlow Condensed 700, 12px, 2px letter-spacing, uppercase) above value: 30877 E Thousand Oaks Blvd / Westlake Village, CA 91362
+   - FORMAT label above value: Low impact. / High intensity.
+
+### RIGHT PANEL — Form
+White background, padding 56px 64px, flex centered.
+
+Form header:
+1. Eyebrow: "Founding Member Offer" — Barlow Condensed 700, 13px, 2.5px letter-spacing, uppercase, gray-soft color
+2. Title: "Secure Your Founding Membership" — Barlow Condensed 900, clamp(40px, 4.2vw, 56px), line-height: 0.95, uppercase, black
+3. Sub: "Limited founding spots available at our Westlake Village studio. Drop your details and our team will lock in your rate." — Inter 400, 15px, line-height 1.55, gray-text, max-width 440px
+
+Form fields (gap 18px between fields):
+1. Full Name — type="text", name="name", placeholder "Jane Doe", autocomplete="name", required
+2. Email Address — type="email", name="email", placeholder "jane@example.com", autocomplete="email", required
+3. Phone Number — type="tel", name="phone", placeholder "(555) 123-4567", autocomplete="tel", inputmode="tel", required
+   - JS-powered live phone formatter as user types — strips non-digits, formats as (XXX) XXX-XXXX
+
+Submit button: "Secure My Spot →" (primary CTA style above)
+
+Footer microcopy below button: "By submitting, you agree to receive communication from STRONG Pilates Westlake Village. We never share your info." — Inter 400, 12px, gray-soft
+
+### SUCCESS STATE (replaces form in-place, no page navigation)
+- Sky blue circle (64px) with black checkmark SVG icon
+- H2: "You're in." (Barlow Condensed 900, uppercase, large)
+- Body: "A team member will reach out shortly to lock in your founding rate. Welcome to STRONG, Westlake Village."
+- "Capture Another →" reset button (secondary outline style) — resets form, returns to form view, focuses first field
+- Fade-up animation on entry (0.5s ease, translateY 12px → 0)
+
+---
+
+## Dual Lead Routing — GoHighLevel + Google Sheet
+
+Every submission must flow to BOTH destinations in parallel.
+
+### Google Sheet Setup (include as a comment block at the top of <script>)
+1. Create a Google Sheet with these column headers in row 1:
+   Timestamp | Name | Email | Phone | Location | Source
+2. In the Sheet: Extensions → Apps Script, paste this code:
+
+    function doPost(e) {
+      try {
+        const data = JSON.parse(e.postData.contents);
+        const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+        sheet.appendRow([
+          data.timestamp || new Date().toISOString(),
+          data.name || '',
+          data.email || '',
+          data.phone || '',
+          data.location || '',
+          data.source || ''
+        ]);
+        return ContentService
+          .createTextOutput(JSON.stringify({ result: 'success' }))
+          .setMimeType(ContentService.MimeType.JSON);
+      } catch (err) {
+        return ContentService
+          .createTextOutput(JSON.stringify({ result: 'error', error: err.toString() }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+3. Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone
+4. Copy the Web App URL and paste it into SHEETS_WEBHOOK_URL in the JS
+
+### Frontend Routing Code (use exactly this structure)
+
+    // ============================================================
+    // LEAD ROUTING — fires GHL + Google Sheet in parallel
+    // ============================================================
+    const GHL_WEBHOOK_URL = 'YOUR_GHL_WEBHOOK_URL_HERE';
+    const SHEETS_WEBHOOK_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    async function submitToGHL(payload) {
+      if (!GHL_WEBHOOK_URL || GHL_WEBHOOK_URL.startsWith('YOUR_')) {
+        console.log('[GHL] Not configured. Payload:', payload);
+        return Promise.resolve();
+      }
+      return fetch(GHL_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function submitToSheets(payload) {
+      if (!SHEETS_WEBHOOK_URL || SHEETS_WEBHOOK_URL.startsWith('YOUR_')) {
+        console.log('[Sheets] Not configured. Payload:', payload);
+        return Promise.resolve();
+      }
+      // Apps Script Web Apps don't support custom Content-Type headers
+      // without triggering CORS preflight, so we send as text/plain.
+      // The doPost handler parses e.postData.contents as JSON regardless.
+      return fetch(SHEETS_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function submitLead(payload) {
+      // Fire both in parallel. allSettled so one failure doesn't block the other.
+      const results = await Promise.allSettled([
+        submitToGHL(payload),
+        submitToSheets(payload)
+      ]);
+
+      results.forEach((r, i) => {
+        const target = i === 0 ? 'GHL' : 'Sheets';
+        if (r.status === 'rejected') {
+          console.error('[' + target + '] Failed:', r.reason);
+        }
+      });
+
+      // Only throw if BOTH failed — partial success is acceptable
+      const allFailed = results.every(r => r.status === 'rejected');
+      if (allFailed) throw new Error('Both lead destinations failed');
+    }
+
+### Payload structure (sent to both destinations)
+
+    {
+      name: "...",
+      email: "...",
+      phone: "...",
+      location: "Westlake Village, CA",
+      source: "Event Capture Page",
+      timestamp: new Date().toISOString()
+    }
+
+---
+
+## Form Submission Logic
+1. Prevent default submit
+2. Validate: name not empty, email not empty, phone has 10 digits when stripped
+3. If invalid, focus the first invalid field (no alert/popup)
+4. Disable submit button + change text to "Sending..."
+5. Await submitLead(payload)
+6. On success (at least one destination succeeded): hide form view, show success state
+7. On error (both destinations failed): re-enable button, reset text, show simple alert
+
+---
+
+## Responsive Breakpoints
+
+Default: desktop/tablet landscape — side-by-side
+
+@media (max-width: 1024px) — stack to single column; hero becomes top section with min-height 42vh, reduced padding 36px 32px; form below, padding 40px 32px
+
+@media (max-width: 640px) — mobile: tighter padding (28px 24px hero, 32px 24px form); scaled-down typography per element; inputs keep 16px font (no iOS zoom)
+
+@media (min-width: 1025px) and (orientation: landscape) — iPad landscape tuning: padding 44px 48px hero, 48px 56px form
+
+Use min-height: 100vh; min-height: 100dvh; on the page container so mobile browsers handle the viewport correctly.
+
+---
+
+## Accessibility & UX Polish
+- Semantic HTML: <section>, <form>, proper <label for=""> attributes
+- All inputs have visible labels (not just placeholders)
+- Focus rings visible (sky blue glow)
+- Submit button shows disabled state while processing
+- autocomplete attributes on all fields for fast mobile entry
+- inputmode="tel" triggers numeric keypad on phone field
+- Tab order is logical
+
+---
+
+## CORS Note (include as inline comment in JS)
+Google Apps Script Web Apps do NOT return CORS headers for browser preflight requests. We work around this by:
+1. Using mode: 'no-cors' — fire-and-forget; we trust the Apps Script and don't need to read the response
+2. Sending as Content-Type: text/plain — avoids preflight entirely; the Apps Script doPost parses e.postData.contents as JSON regardless
+
+The provided code already handles both.
+
+---
+
+## Final Requirements
+- Keep it ONE FILE: index.html with inline <style> and <script>
+- No external JS libraries
+- No build process — should work the second Replit serves it
+- Test on mobile portrait, mobile landscape, tablet, and desktop
+- The page should feel premium, athletic, and confident — not generic SaaS
+- Include the Google Sheets setup instructions as a comment block at the top of the <script> tag so I have them in-file for reference
+
+Build it.

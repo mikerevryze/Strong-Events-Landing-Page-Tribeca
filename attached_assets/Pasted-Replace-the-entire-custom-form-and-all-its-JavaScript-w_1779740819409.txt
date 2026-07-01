@@ -1,0 +1,44 @@
+Replace the entire custom form and all its JavaScript with a GHL embedded form. Keep everything else exactly as it is (hero panel, page layout, responsiveness, form header text, all CSS).
+
+CHANGES:
+
+1. In the right panel (.form-panel), KEEP the form header div with the eyebrow ("FOUNDING MEMBER PRE-LAUNCH"), the title ("LOCK IN FOUNDING RATES BEFORE WE OPEN"), and the subtitle paragraph.
+
+2. DELETE the entire <form id="leadForm"> element and all of its contents (all input fields, the submit button, the footer microcopy paragraph).
+
+3. DELETE the entire <div id="successView"> success state element.
+
+4. DELETE the entire <script> block at the bottom of the page — every line of JS including the GHL routing functions, Sheets routing functions, phone formatter, form submit handler, reset button handler, and all webhook URL constants.
+
+5. In place of the deleted <form>, paste this exact GHL embed code:
+
+<iframe
+    src="https://api.leadconnectorhq.com/widget/form/cHobpJa7klc5AR0p11YA"
+    style="width:100%;min-height:520px;border:none;"
+    id="inline-cHobpJa7klc5AR0p11YA" 
+    data-layout="{'id':'INLINE'}"
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name="Westlake Village Event Form 1"
+    data-height="undefined"
+    data-layout-iframe-id="inline-cHobpJa7klc5AR0p11YA"
+    data-form-id="cHobpJa7klc5AR0p11YA"
+    title="Westlake Village Event Form 1">
+</iframe>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
+
+6. The final structure of the right panel should be:
+   <section class="form-panel">
+     <div class="form-header">
+       <div class="form-eyebrow">Founding Member Pre-Launch</div>
+       <h2 class="form-title">Lock In Founding Rates Before We Open</h2>
+       <p class="form-sub">Founding rates are only available before doors open at Westlake Village. Drop your details and our team will reach out to secure your spot.</p>
+     </div>
+     [GHL IFRAME GOES HERE]
+   </section>
+
+Do not modify anything in the left hero panel. Do not modify any CSS. Do not modify the responsive breakpoints.
